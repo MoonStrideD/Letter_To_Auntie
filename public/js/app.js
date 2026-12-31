@@ -5,7 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("Mama Chica's garden is ready 🌷");
+    console.log("Application initialised.");
 
     // Application state
     const appState = {
@@ -14,23 +14,67 @@ document.addEventListener("DOMContentLoaded", () => {
         musicEnabled: true
     };
 
-    // Main application container
     const app = document.getElementById("app");
 
-    // Check that the application container exists
     if (!app) {
         console.error("Application container not found.");
         return;
     }
 
-    // Navigate between website chapters
+    // Hide all chapters
+    function hideAllChapters() {
+
+        const chapters = app.querySelectorAll(".chapter");
+
+        chapters.forEach((chapter) => {
+            chapter.classList.remove("active");
+        });
+
+    }
+
+    // Navigate between chapters
     function navigateToChapter(chapterName) {
 
-        console.log(`Navigating to: ${chapterName}`);
+        console.log(`Navigating to chapter: ${chapterName}`);
+
+        hideAllChapters();
 
         appState.currentChapter = chapterName;
 
-        // Chapter rendering will be implemented here
+        // Display the selected chapter
+        switch (chapterName) {
+
+            case "entrance":
+                document
+                    .getElementById("entrance-screen")
+                    ?.classList.add("active");
+                break;
+
+            case "welcome":
+                Welcome.show();
+                break;
+
+            case "garden":
+                Garden.show();
+                break;
+
+            case "letter":
+                Letters.show();
+                break;
+
+            case "gallery":
+                Gallery.show();
+                break;
+
+            case "finale":
+                Finale.show();
+                break;
+
+            default:
+                console.error("Unknown chapter:", chapterName);
+
+        }
+
     }
 
     // Expose application functions to other modules
@@ -38,5 +82,8 @@ document.addEventListener("DOMContentLoaded", () => {
         state: appState,
         navigateToChapter
     };
+
+    // Start at the entrance chapter
+    navigateToChapter("entrance");
 
 });
