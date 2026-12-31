@@ -126,3 +126,168 @@ a:focus-visible {
     background-color: var(--color-blush);
     color: var(--color-text);
 }
+
+
+/* ========================================
+   CHAPTER LAYOUT
+======================================== */
+
+/* Base chapter structure */
+
+.chapter {
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: var(--page-padding);
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Active chapter */
+
+.chapter.active {
+    display: flex;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Chapter content */
+
+.chapter h1,
+.chapter h2 {
+    margin-bottom: 20px;
+}
+
+.chapter p {
+    max-width: 650px;
+    margin-bottom: 20px;
+}
+
+/* Form layout */
+
+#password-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 25px;
+}
+
+#password-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+
+    border: 1px solid var(--color-pink);
+    border-radius: 12px;
+
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+}
+
+#password-form button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+
+    border-radius: 30px;
+    background: var(--color-dusty-rose);
+    color: var(--color-white);
+
+    transition: background var(--smooth-transition),
+                transform var(--smooth-transition);
+}
+
+#password-form button:hover {
+    background: var(--color-deep-sage);
+    transform: translateY(-2px);
+}
+
+/* Password error */
+
+#password-error {
+    color: #a33d4b;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Letter formatting */
+
+#letter-content {
+    max-width: 700px;
+    white-space: pre-line;
+    text-align: left;
+    line-height: 1.9;
+}
+
+/* Memories layout */
+
+#memories-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 850px;
+}
+
+/* Garden layout */
+
+#flower-garden {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    width: 100%;
+    min-height: 280px;
+    margin: 30px 0;
+}
+
+/* Reminders layout */
+
+#reminders-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 750px;
+    margin-top: 25px;
+}
+
+/* Finale layout */
+
+#bouquet-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    min-height: 300px;
+    margin: 20px auto;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+
+    #memories-container {
+        grid-template-columns: 1fr;
+    }
+
+    #reminders-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #letter-content {
+        font-size: 0.95rem;
+    }
+
+}
