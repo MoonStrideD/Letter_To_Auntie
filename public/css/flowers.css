@@ -1,0 +1,167 @@
+
+/* ========================================
+   FLOWER STYLES
+======================================== */
+
+/* 1. Flower container */
+
+.flower {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transform-origin: bottom center;
+}
+
+
+/* 2. Flower stem */
+
+.flower__stem {
+    position: relative;
+    width: 5px;
+    height: 120px;
+    background: linear-gradient(
+        to right,
+        #71836c,
+        #a8b5a0,
+        #71836c
+    );
+    border-radius: 10px;
+    transform-origin: bottom center;
+}
+
+
+/* 3. Flower leaves */
+
+.flower__leaf {
+    position: absolute;
+    width: 35px;
+    height: 18px;
+    background: var(--color-sage);
+    border-radius: 100% 0 100% 0;
+}
+
+.flower__leaf--left {
+    left: -32px;
+    bottom: 35px;
+    transform: rotate(15deg);
+}
+
+.flower__leaf--right {
+    right: -32px;
+    bottom: 65px;
+    transform: rotate(75deg);
+}
+
+
+/* 4. Flower centre */
+
+.flower__center {
+    position: relative;
+    z-index: 2;
+    width: 25px;
+    height: 25px;
+    background: var(--color-gold);
+    border-radius: 50%;
+}
+
+
+/* 5. Flower petals */
+
+.flower__petals {
+    position: absolute;
+    bottom: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+}
+
+.flower__petal {
+    position: absolute;
+    width: 32px;
+    height: 48px;
+    background: var(--color-pink);
+    border-radius: 50% 50% 45% 45%;
+    transform-origin: center bottom;
+}
+
+
+/* 6. Petal positions */
+
+.flower__petal:nth-child(1) {
+    transform: rotate(0deg) translateY(-20px);
+}
+
+.flower__petal:nth-child(2) {
+    transform: rotate(72deg) translateY(-20px);
+}
+
+.flower__petal:nth-child(3) {
+    transform: rotate(144deg) translateY(-20px);
+}
+
+.flower__petal:nth-child(4) {
+    transform: rotate(216deg) translateY(-20px);
+}
+
+.flower__petal:nth-child(5) {
+    transform: rotate(288deg) translateY(-20px);
+}
+
+
+/* 7. Interactive flower behaviour */
+
+.flower--interactive {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform var(--smooth-transition);
+}
+
+.flower--interactive:hover,
+.flower--interactive:focus-visible {
+    transform: scale(1.08);
+}
+
+.flower--interactive:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 8px;
+}
+
+
+/* 8. Flower growth animation */
+
+.flower--growing .flower__stem {
+    animation: growStem 2s ease-out forwards;
+}
+
+@keyframes growStem {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+
+/* 9. Flower blooming animation */
+
+.flower--blooming .flower__petal {
+    animation: bloomPetal 1.2s ease-out forwards;
+}
+
+@keyframes bloomPetal {
+    from {
+        opacity: 0;
+        scale: 0.2;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
