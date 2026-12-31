@@ -1,0 +1,80 @@
+
+/* ========================================
+ RESPONSIVE STYLES
+======================================== */
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1024px) {
+    :root {
+        --page-padding: 20px;
+    }
+
+    #app {
+        width: 100%;
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 768px) {
+    :root {
+        --page-padding: 16px;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 9vw, 3.5rem);
+    }
+
+    h2 {
+        font-size: clamp(1.6rem, 7vw, 2.5rem);
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+
+    button {
+        min-height: 44px;
+    }
+}
+
+
+/* Small mobile devices */
+
+@media (max-width: 480px) {
+    :root {
+        --page-padding: 14px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* Landscape mobile devices */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    #app {
+        min-height: 100svh;
+    }
+}
+
+
+/* Larger screens */
+
+@media (min-width: 1200px) {
+    :root {
+        --page-padding: 40px;
+    }
+}
