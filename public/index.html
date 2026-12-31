@@ -5,15 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#fff8f5">
-    <meta name="description" content="Um pequeno jardim de amor, criado especialmente para a Francisca.">
+    <meta name="theme-color" content="#fffaf5">
+    <meta name="description" content="Um pequeno jardim de amor, criado especialmente para a Mama Chica.">
 
-    <title>Francisca | Um Jardim de Amor</title>
+    <title>Mama Chica | Um Jardim de Amor</title>
 
-    <!-- Main stylesheet -->
+    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/main.css">
-
-    <!-- Animation stylesheets -->
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/flowers.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -23,11 +21,135 @@
 
     <main id="app">
 
-        <!-- Website chapters will be added here -->
+        <!-- Chapter 1: Entrance -->
+        <section id="entrance-screen" class="chapter active">
+
+            <h1>Uma surpresa especial</h1>
+
+            <p>Preparada para descobrir algo feito com muito amor?</p>
+
+            <form id="password-form">
+
+                <label for="password-input">
+                    Introduz a tua palavra-passe
+                </label>
+
+                <input
+                    type="password"
+                    id="password-input"
+                    placeholder="A tua palavra-passe"
+                    required
+                >
+
+                <p id="password-error" role="alert" hidden></p>
+
+                <button type="submit">
+                    Abrir a surpresa ♡
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Chapter 2: Welcome -->
+        <section id="welcome-screen" class="chapter">
+
+            <h1>Bem-vinda, Mama Chica!</h1>
+
+            <p>Este pequeno jardim foi criado especialmente para ti.</p>
+
+        </section>
+
+
+        <!-- Chapter 3: Flower Garden -->
+        <section id="garden-screen" class="chapter">
+
+            <h2>Um jardim feito para ti</h2>
+
+            <p>
+                Toca nas flores e descobre uma mensagem especial para ti.
+            </p>
+
+            <div id="flower-garden">
+
+                <!-- Interactive flowers will be added here -->
+
+            </div>
+
+            <p id="flower-message" role="status" hidden></p>
+
+        </section>
+
+
+        <!-- Chapter 4: Heartfelt Letter -->
+        <section id="letter-screen" class="chapter">
+
+            <h2>Uma carta do coração</h2>
+
+            <div id="letter-content"></div>
+
+        </section>
+
+
+        <!-- Chapter 5: Special Memories -->
+        <section id="gallery-screen" class="chapter">
+
+            <h2>Momentos especiais</h2>
+
+            <p>Pequenas recordações, grandes momentos de amor.</p>
+
+            <div id="memories-container">
+
+                <!-- Photographs and memories will be added here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Chapter 6: Little Reminders -->
+        <section id="reminders-screen" class="chapter">
+
+            <h2>Pequenos lembretes</h2>
+
+            <p>
+                Quando precisares de um carinho, abre uma cartinha...
+            </p>
+
+            <p>
+                Dentro de cada uma há uma mensagem feita com muito amor,
+                especialmente para ti.
+            </p>
+
+            <div id="reminders-container">
+
+                <!-- Interactive reminder envelopes will be added here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- Chapter 7: Grand Finale -->
+        <section id="finale-screen" class="chapter">
+
+            <h2>Uma última surpresa</h2>
+
+            <div id="bouquet-container">
+
+                <!-- Animated bouquet and illustrated woman will be added here -->
+
+            </div>
+
+            <p id="final-message"></p>
+
+        </section>
 
     </main>
 
-    <!-- JavaScript files -->
+
+    <!-- JavaScript modules -->
     <script src="js/music.js"></script>
     <script src="js/entrance.js"></script>
     <script src="js/welcome.js"></script>
